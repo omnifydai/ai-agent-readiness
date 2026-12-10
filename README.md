@@ -148,4 +148,4 @@ a plain `npm publish` from the folder: in development `exports` point at `src/*.
 
 ## License
 
-MIT © Omnifyd AI.
+MIT © Omnifyd AI
