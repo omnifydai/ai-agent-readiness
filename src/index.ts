@@ -78,7 +78,7 @@ export const payloadPluginAiReadiness =
               ...(collection.admin?.components?.beforeListTable ?? []),
               {
                 clientProps: { collectionSlug: collection.slug },
-                path: '@supportprotoboost/payload-plugin-ai-readiness/client#BackfillMarkdownButton',
+                path: '@omnifyd/ai-agent-readiness/client#BackfillMarkdownButton',
               },
             ],
           },

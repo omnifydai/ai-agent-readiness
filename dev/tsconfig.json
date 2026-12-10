@@ -16,20 +16,12 @@
   "compilerOptions": {
     "baseUrl": "./",
     "paths": {
-      "@payload-config": [
-        "./payload.config.ts"
-      ],
-      "@supportprotoboost/payload-plugin-ai-readiness": [
-        "../src/index.ts"
-      ],
-      "@supportprotoboost/payload-plugin-ai-readiness/client": [
-        "../src/exports/client.ts"
-      ],
-      "@supportprotoboost/payload-plugin-ai-readiness/rsc": [
-        "../src/exports/rsc.ts"
-      ]
+      "@payload-config": ["./payload.config.ts"],
+      "@omnifyd/ai-agent-readiness": ["../src/index.ts"],
+      "@omnifyd/ai-agent-readiness/client": ["../src/exports/client.ts"],
+      "@omnifyd/ai-agent-readiness/rsc": ["../src/exports/rsc.ts"]
     },
     "noEmit": true,
-    "emitDeclarationOnly": false,
+    "emitDeclarationOnly": false
   }
 }

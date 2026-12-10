@@ -39,7 +39,7 @@ export const addMarkdownTab = (
       components: {
         Field: {
           clientProps: { markdownField: options.markdownField },
-          path: '@supportprotoboost/payload-plugin-ai-readiness/client#GenerateMarkdownButton',
+          path: '@omnifyd/ai-agent-readiness/client#GenerateMarkdownButton',
         },
       },
     },

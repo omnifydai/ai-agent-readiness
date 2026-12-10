@@ -1,4 +1,4 @@
-import type { BlockSerializer } from '@supportprotoboost/payload-plugin-ai-readiness'
+import type { BlockSerializer } from '@omnifyd/ai-agent-readiness'
 
 /**
  * Example custom serializer: renders the CTA block as a quote followed by a list of links,

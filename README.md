@@ -17,7 +17,7 @@ markdown for AI assistants and search engines.
 ## Install
 
 ```bash
-pnpm add @supportprotoboost/payload-plugin-ai-readiness
+pnpm add @omnifyd/ai-agent-readiness
 ```
 
 Requires Payload `^3.0.0`, Next.js 15 or 16 and React 19.
@@ -26,7 +26,7 @@ Requires Payload `^3.0.0`, Next.js 15 or 16 and React 19.
 
 ```ts
 // payload.config.ts
-import { payloadPluginAiReadiness } from '@supportprotoboost/payload-plugin-ai-readiness'
+import { payloadPluginAiReadiness } from '@omnifyd/ai-agent-readiness'
 
 export default buildConfig({
   // ...
@@ -91,7 +91,7 @@ default) or per collection.
 ### Custom block serializers
 
 ```ts
-import type { BlockSerializer } from '@supportprotoboost/payload-plugin-ai-readiness'
+import type { BlockSerializer } from '@omnifyd/ai-agent-readiness'
 
 const cta: BlockSerializer = async ({ block, defaultSerializer }) =>
   `> ${String(block.heading)}\n\n${await defaultSerializer()}`
