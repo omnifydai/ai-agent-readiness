@@ -1,0 +1,145 @@
+{
+  "name": "@supportprotoboost/payload-plugin-ai-readiness",
+  "version": "1.2.5",
+  "description": "Payload CMS plugin that turns block-based pages into clean markdown for AI: an AI Readiness tab with a readiness score, plus llms.txt and .md routes.",
+  "keywords": [
+    "payload",
+    "payload-plugin",
+    "payloadcms",
+    "llms.txt",
+    "ai",
+    "markdown",
+    "seo",
+    "geo"
+  ],
+  "homepage": "https://github.com/omnifydai/payload-plugin-ai-readiness#readme",
+  "bugs": {
+    "url": "https://github.com/omnifydai/payload-plugin-ai-readiness/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omnifydai/payload-plugin-ai-readiness.git"
+  },
+  "license": "MIT",
+  "author": "Omnifyd AI",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./client": {
+      "import": "./src/exports/client.ts",
+      "types": "./src/exports/client.ts",
+      "default": "./src/exports/client.ts"
+    },
+    "./rsc": {
+      "import": "./src/exports/rsc.ts",
+      "types": "./src/exports/rsc.ts",
+      "default": "./src/exports/rsc.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm copyfiles && pnpm build:types && pnpm build:swc",
+    "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
+    "build:types": "tsc --outDir dist --rootDir ./src",
+    "clean": "rimraf {dist,*.tsbuildinfo}",
+    "copyfiles": "copyfiles -u 1 \"src/**/*.{html,css,scss,ttf,woff,woff2,eot,svg,jpg,png,json}\" dist/",
+    "dev": "next dev dev --turbo",
+    "dev:generate-importmap": "pnpm dev:payload generate:importmap",
+    "dev:generate-types": "pnpm dev:payload generate:types",
+    "dev:payload": "cross-env PAYLOAD_CONFIG_PATH=./dev/payload.config.ts payload",
+    "generate:importmap": "pnpm dev:generate-importmap",
+    "generate:types": "pnpm dev:generate-types",
+    "lint": "eslint",
+    "lint:fix": "eslint ./src --fix",
+    "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent).startsWith('pnpm')){console.error('Use pnpm publish, not npm publish. Only pnpm applies publishConfig; npm would ship broken src/*.ts entry points.');process.exit(1)}\" && pnpm clean && pnpm build",
+    "test": "pnpm test:int && pnpm test:e2e",
+    "test:e2e": "playwright test",
+    "test:int": "vitest run dev/int.spec.ts",
+    "typecheck": "tsc --noEmit -p dev/tsconfig.json"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@payloadcms/db-mongodb": "3.95.0",
+    "@payloadcms/db-postgres": "3.95.0",
+    "@payloadcms/db-sqlite": "3.95.0",
+    "@payloadcms/eslint-config": "3.28.0",
+    "@payloadcms/next": "3.95.0",
+    "@payloadcms/richtext-lexical": "3.95.0",
+    "@payloadcms/ui": "3.95.0",
+    "@playwright/test": "1.63.0",
+    "@swc-node/register": "1.10.9",
+    "@swc/cli": "0.6.0",
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "copyfiles": "2.4.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.23.0",
+    "eslint-config-next": "16.4.6",
+    "graphql": "^16.8.1",
+    "mongodb-memory-server": "10.1.4",
+    "next": "16.4.6",
+    "open": "^10.1.0",
+    "payload": "3.95.0",
+    "prettier": "^3.4.2",
+    "qs-esm": "8.0.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "rimraf": "3.0.2",
+    "sharp": "0.35.4",
+    "sort-package-json": "^2.10.0",
+    "typescript": "5.7.3",
+    "vite-tsconfig-paths": "6.0.5",
+    "vitest": "4.0.18"
+  },
+  "peerDependencies": {
+    "@payloadcms/ui": "^3.0.0",
+    "next": "^15.2.3 || ^16.0.0",
+    "payload": "^3.0.0",
+    "react": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": "^9 || ^10 || ^11"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "exports": {
+      ".": {
+        "import": "./dist/index.js",
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./client": {
+        "import": "./dist/exports/client.js",
+        "types": "./dist/exports/client.d.ts",
+        "default": "./dist/exports/client.js"
+      },
+      "./rsc": {
+        "import": "./dist/exports/rsc.js",
+        "types": "./dist/exports/rsc.d.ts",
+        "default": "./dist/exports/rsc.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "esbuild",
+      "unrs-resolver"
+    ]
+  }
+}
