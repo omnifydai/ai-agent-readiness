@@ -1,6 +1,6 @@
+import { payloadPluginAiReadiness } from '@omnifyd/ai-agent-readiness'
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { payloadPluginAiReadiness } from '@omnifyd/ai-agent-readiness'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
 import path from 'path'
 import { buildConfig } from 'payload'
