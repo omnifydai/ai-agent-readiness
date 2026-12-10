@@ -12,13 +12,13 @@
     "seo",
     "geo"
   ],
-  "homepage": "https://github.com/omnifydai/payload-plugin-ai-readiness#readme",
+  "homepage": "https://github.com/omnifydai/ai-agent-readiness#readme",
   "bugs": {
-    "url": "https://github.com/omnifydai/payload-plugin-ai-readiness/issues"
+    "url": "https://github.com/omnifydai/ai-agent-readiness/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/omnifydai/payload-plugin-ai-readiness.git"
+    "url": "git+https://github.com/omnifydai/ai-agent-readiness.git"
   },
   "license": "MIT",
   "author": "Omnifyd AI",
