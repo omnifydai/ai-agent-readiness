@@ -140,6 +140,9 @@
       "sharp",
       "esbuild",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "dompurify": "3.5.0"
+    }
   }
 }
