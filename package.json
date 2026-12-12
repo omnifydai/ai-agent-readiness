@@ -1,6 +1,6 @@
 {
   "name": "@omnifyd/ai-agent-readiness",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Payload CMS plugin that turns block-based pages into clean markdown for AI: an AI Readiness tab with a readiness score, plus llms.txt and .md routes.",
   "keywords": [
     "payload",
